@@ -272,7 +272,7 @@ export function CatalogueClient({ plants }: CatalogueClientProps) {
           {heroSlides.map((slide, index) => (
             <div key={slide.id} className="w-full shrink-0">
               <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-7 sm:gap-8 sm:px-10 sm:py-9 lg:grid-cols-12 lg:px-14 lg:py-10">
-                <div className="order-2 lg:order-1 lg:col-span-5">
+                <div className="order-2 min-w-0 lg:order-1 lg:col-span-5">
                   <span className="inline-block rounded-full border border-[#c8d8c9] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#2f5d34]">
                     {slide.category} · {slide.environment === "indoor" ? "Indoor" : "Outdoor"} ·{" "}
                     {slide.priceOnRequest ? "Price on request" : `₹${slide.price}`}

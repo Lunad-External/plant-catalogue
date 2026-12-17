@@ -67,7 +67,7 @@ export function PlantCard({ plant, onEnquire }: PlantCardProps) {
         {plant.shortDescription}
       </p>
 
-      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#e6e4dd] pt-3.5 mt-4">
+      <div className="mt-auto mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#e6e4dd] pt-3.5">
         <PriceTag price={plant.price} priceOnRequest={plant.priceOnRequest} />
 
         <div className="flex items-center gap-1.5">

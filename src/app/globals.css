@@ -10,6 +10,11 @@
   --terracotta: #b5563a;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background-color: var(--paper);
   color: var(--text);
