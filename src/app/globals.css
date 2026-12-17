@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #faf9f4;
+  --paper: #f5f7f5;
   --surface: #ffffff;
   --ink: #1e3320;
-  --mid-green: #355e3b;
+  --mid-green: #2f5d34;
   --text: #2f332e;
-  --hairline: #e6e4dd;
+  --hairline: #e2e7e2;
   --terracotta: #b5563a;
 }
 

@@ -30,7 +30,7 @@ export const PLANTS: Plant[] = [
     water: "Once a week when top 3 cm is dry",
     petFriendly: false,
     availability: "in-stock",
-    price: 499,
+    price: 799,
     shortDescription:
       "Ships in a 170 mm nursery pot with three to four split leaves.",
     longDescription:
@@ -38,6 +38,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/monstera-deliciosa.jpg",
     size: "80–100 cm tall",
     difficulty: "easy",
+    rating: 4.8,
+    reviewCount: 112,
   },
   {
     id: "monstera-thai-constellation",
@@ -58,6 +60,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/monstera-variegata.jpg",
     size: "65–85 cm tall",
     difficulty: "moderate",
+    rating: 4.9,
+    reviewCount: 34,
   },
   {
     id: "snake-plant-laurentii",
@@ -78,6 +82,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/snake-plant.jpg",
     size: "55–70 cm tall",
     difficulty: "easy",
+    rating: 4.7,
+    reviewCount: 96,
   },
   {
     id: "fiddle-leaf-fig",
@@ -98,6 +104,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/fiddle-leaf-fig.jpg",
     size: "120–140 cm tall",
     difficulty: "moderate",
+    rating: 4.6,
+    reviewCount: 68,
   },
   {
     id: "peace-lily",
@@ -118,6 +126,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/peace-lily.jpg",
     size: "45–60 cm tall",
     difficulty: "easy",
+    rating: 4.8,
+    reviewCount: 84,
   },
   {
     id: "boston-fern",
@@ -138,6 +148,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/boston-fern.jpg",
     size: "35–45 cm spread",
     difficulty: "moderate",
+    rating: 4.5,
+    reviewCount: 51,
   },
   {
     id: "english-lavender",
@@ -158,6 +170,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/lavender.jpg",
     size: "40–50 cm tall",
     difficulty: "easy",
+    rating: 4.7,
+    reviewCount: 63,
   },
   {
     id: "mediterranean-olive-tree",
@@ -178,6 +192,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/olive-tree.jpg",
     size: "180–220 cm tall",
     difficulty: "easy",
+    rating: 4.9,
+    reviewCount: 22,
   },
   {
     id: "aloe-vera",
@@ -198,6 +214,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/aloe-vera.jpg",
     size: "30–40 cm tall",
     difficulty: "easy",
+    rating: 4.8,
+    reviewCount: 129,
   },
   {
     id: "areca-palm",
@@ -218,6 +236,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/areca-palm.jpg",
     size: "110–135 cm tall",
     difficulty: "easy",
+    rating: 4.6,
+    reviewCount: 77,
   },
   {
     id: "rosemary",
@@ -238,6 +258,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/rosemary.jpg",
     size: "35–45 cm tall",
     difficulty: "easy",
+    rating: 4.7,
+    reviewCount: 45,
   },
   {
     id: "bird-of-paradise",
@@ -258,6 +280,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/bird-of-paradise.jpg",
     size: "150–185 cm tall",
     difficulty: "moderate",
+    rating: 4.5,
+    reviewCount: 19,
   },
   {
     id: "golden-pothos",
@@ -278,6 +302,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/golden-pothos.jpg",
     size: "35–60 cm trailing",
     difficulty: "easy",
+    rating: 4.9,
+    reviewCount: 143,
   },
   {
     id: "jade-plant",
@@ -298,6 +324,8 @@ export const PLANTS: Plant[] = [
     image: "/plants/jade-plant.jpg",
     size: "30–40 cm tall",
     difficulty: "easy",
+    rating: 4.6,
+    reviewCount: 58,
   },
 ];
 

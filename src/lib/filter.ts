@@ -11,6 +11,7 @@ export function filterPlants(plants: Plant[], filters: FilterState): Plant[] {
   return plants.filter((plant) => {
     const matchesQuery =
       normalizedQuery === "" ||
+      plant.shortDescription.toLowerCase().includes(normalizedQuery)||
       plant.name.toLowerCase().includes(normalizedQuery) ||
       plant.scientificName.toLowerCase().includes(normalizedQuery);
 

@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Renders: Single plant card linking to `/plants/[slug]` with a quick Enquire button.
+ * Renders: Single plant card with rating, link to `/plants/[slug]`, Add to cart, and Enquire button.
  * Receives: `plant` and `onEnquire`.
- * Calls: `onEnquire(plant)` when the Enquire button is clicked.
- * State: Stateless.
+ * Calls: `addToCart(plant)` from CartProvider; `onEnquire(plant)` for quotes/enquiries.
+ * State: Reads cart quantity for this plant from useCart().
  */
 
 import Image from "next/image";
@@ -12,6 +12,8 @@ import Link from "next/link";
 import { Plant } from "@/types/plant";
 import { AvailabilityBadge } from "@/components/plant/AvailabilityBadge";
 import { PriceTag } from "@/components/plant/PriceTag";
+import { StarRating } from "@/components/plant/StarRating";
+import { useCart } from "@/components/layout/CartProvider";
 
 interface PlantCardProps {
   plant: Plant;
@@ -19,6 +21,10 @@ interface PlantCardProps {
 }
 
 export function PlantCard({ plant, onEnquire }: PlantCardProps) {
+  const { items, addToCart } = useCart();
+  const cartItem = items.find((item) => item.plant.id === plant.id);
+  const isOutOfStock = plant.availability === "out-of-stock";
+
   return (
     <article className="group flex flex-col rounded-lg border border-[#e6e4dd] bg-white p-4 transition-shadow duration-150 ease-out hover:shadow-sm">
       <Link
@@ -43,30 +49,46 @@ export function PlantCard({ plant, onEnquire }: PlantCardProps) {
         <AvailabilityBadge status={plant.availability} />
       </div>
 
-      <h2 className="mt-2 text-base font-semibold text-[#2a422c]">
+      <h2 className="mt-2 text-base font-semibold text-[#1e3320]">
         <Link
           href={`/plants/${plant.slug}`}
-          className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a422c]"
+          className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e3320]"
         >
           {plant.name}
         </Link>
       </h2>
       <p className="text-xs italic text-[#4a4a44]">{plant.scientificName}</p>
 
+      <div className="mt-2">
+        <StarRating rating={plant.rating} reviewCount={plant.reviewCount} />
+      </div>
+
       <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4a4a44]">
         {plant.shortDescription}
       </p>
 
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-[#e6e4dd] pt-3.5 mt-4">
+      <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#e6e4dd] pt-3.5 mt-4">
         <PriceTag price={plant.price} priceOnRequest={plant.priceOnRequest} />
 
-        <button
-          type="button"
-          onClick={() => onEnquire(plant)}
-          className="rounded-md border border-[#e6e4dd] bg-[#faf9f4] px-3 py-1.5 text-xs font-medium text-[#2a422c] transition-colors duration-150 ease-out hover:border-[#2a422c] hover:bg-[#2a422c] hover:text-[#faf9f4]"
-        >
-          {plant.priceOnRequest ? "Request quote" : "Enquire"}
-        </button>
+        <div className="flex items-center gap-1.5">
+          {!plant.priceOnRequest && (
+            <button
+              type="button"
+              disabled={isOutOfStock}
+              onClick={() => addToCart(plant)}
+              className="rounded-md bg-[#1e3320] px-3 py-1.5 text-xs font-medium text-[#faf9f4] transition-colors duration-150 ease-out hover:bg-[#355e3b] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {cartItem ? `Added (${cartItem.quantity})` : "Add to cart"}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onEnquire(plant)}
+            className="rounded-md border border-[#e6e4dd] bg-[#faf9f4] px-2.5 py-1.5 text-xs font-medium text-[#1e3320] transition-colors duration-150 ease-out hover:border-[#1e3320]"
+          >
+            {plant.priceOnRequest ? "Request quote" : "Enquire"}
+          </button>
+        </div>
       </div>
     </article>
   );

@@ -219,9 +219,10 @@ export function CatalogueClient({ plants }: CatalogueClientProps) {
       {/* Circular Category & Placement Strip */}
       <section
         aria-label="Browse by placement or category"
-        className="mx-auto max-w-7xl px-4 pt-6 pb-4 sm:px-6 lg:px-8"
+        className="border-b border-[#e2e7e2] bg-white"
       >
-        <div className="flex gap-4 overflow-x-auto pb-2 lg:justify-between">
+        <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+          <div className="flex gap-4 overflow-x-auto pb-1 lg:justify-between">
           {quickBrowseItems.map((item) => (
             <button
               key={item.id}
@@ -255,13 +256,14 @@ export function CatalogueClient({ plants }: CatalogueClientProps) {
               </span>
             </button>
           ))}
+          </div>
         </div>
       </section>
 
-      {/* Full-Width Split Hero Slider (solid #faf9f4 behind text for 100% readability) */}
+      {/* Full-Width Split Hero Slider */}
       <section
         aria-label="Featured nursery plants"
-        className="relative w-full overflow-hidden border-b border-[#e6e4dd] bg-[#faf9f4]"
+        className="relative w-full overflow-hidden border-b border-[#e2e7e2] bg-[#edf2ed]"
       >
         <div
           className="flex transition-transform duration-200 ease-out"
@@ -269,14 +271,14 @@ export function CatalogueClient({ plants }: CatalogueClientProps) {
         >
           {heroSlides.map((slide, index) => (
             <div key={slide.id} className="w-full shrink-0">
-              <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-8 sm:gap-8 sm:px-10 sm:py-10 lg:grid-cols-12 lg:px-14 lg:py-12">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 py-7 sm:gap-8 sm:px-10 sm:py-9 lg:grid-cols-12 lg:px-14 lg:py-10">
                 <div className="order-2 lg:order-1 lg:col-span-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#355e3b]">
+                  <span className="inline-block rounded-full border border-[#c8d8c9] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#2f5d34]">
                     {slide.category} · {slide.environment === "indoor" ? "Indoor" : "Outdoor"} ·{" "}
                     {slide.priceOnRequest ? "Price on request" : `₹${slide.price}`}
-                  </p>
+                  </span>
 
-                  <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-[#1e3320] sm:text-4xl lg:text-5xl">
+                  <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#1e3320] sm:text-4xl lg:text-5xl">
                     {slide.name}
                   </h1>
 
@@ -287,20 +289,20 @@ export function CatalogueClient({ plants }: CatalogueClientProps) {
                   <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                     <Link
                       href={`/plants/${slide.slug}`}
-                      className="rounded-full bg-[#1e3320] px-6 py-2.5 text-center text-sm font-semibold text-[#faf9f4] transition-colors duration-150 ease-out hover:bg-[#355e3b]"
+                      className="rounded-full bg-[#1e3320] px-6 py-2.5 text-center text-sm font-semibold text-white transition-colors duration-150 ease-out hover:bg-[#2f5d34]"
                     >
                       View plant
                     </Link>
                     <a
                       href="#catalogue-controls"
-                      className="rounded-full border border-[#1e3320] bg-white px-6 py-2.5 text-center text-sm font-semibold text-[#1e3320] transition-colors duration-150 ease-out hover:bg-[#1e3320] hover:text-[#faf9f4]"
+                      className="rounded-full border border-[#1e3320] bg-white px-6 py-2.5 text-center text-sm font-semibold text-[#1e3320] transition-colors duration-150 ease-out hover:bg-[#1e3320] hover:text-white"
                     >
                       Shop stocklist
                     </a>
                   </div>
                 </div>
 
-                <div className="relative order-1 h-[220px] w-full overflow-hidden rounded-2xl bg-[#f2f0e8] sm:h-[340px] lg:order-2 lg:col-span-7 lg:h-[420px]">
+                <div className="relative order-1 h-[220px] w-full overflow-hidden rounded-2xl border border-[#d6dfd6] bg-white sm:h-[320px] lg:order-2 lg:col-span-7 lg:h-[380px]">
                   <Image
                     src={slide.image}
                     alt={`${slide.name} (${slide.scientificName})`}
@@ -371,20 +373,12 @@ export function CatalogueClient({ plants }: CatalogueClientProps) {
         </div>
       </section>
 
-      {/* Catalogue Section Divider & Heading */}
-      <div className="mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 lg:px-8">
-        <div className="mb-8 flex flex-col gap-2 border-b border-[#e6e4dd] pb-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#3f6b45] -mr-[0.05em]">
-              Complete Stocklist
-            </p>
-            <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#2a422c]">
-              Browse All Plants
-            </h2>
-          </div>
-          <p className="text-xs text-[#4a4a44]">
-            {plants.length} indoor &amp; outdoor varieties · Filter by placement, category, or stock
-          </p>
+      {/* Catalogue Section Heading */}
+      <div className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6 lg:px-8">
+        <div className="mb-6 border-b border-[#e2e7e2] pb-4">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#1e3320]">
+            All Plants
+          </h2>
         </div>
 
         <div

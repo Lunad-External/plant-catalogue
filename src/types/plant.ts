@@ -32,6 +32,8 @@ export interface Plant {
   image: string;
   size: string;
   difficulty: PlantDifficulty;
+  rating: number;
+  reviewCount: number;
 }
 
 export interface FilterState {
